@@ -227,7 +227,19 @@ def _setup_lora_tuning(
 
             target_modules[:] = new_list
 
-        if finetuning_args.use_llama_pro:
+        if finetuning_args.lora_layers is not None:
+            # Filter target modules by specified layers
+            import re
+            lora_layers = [int(layer.strip()) for layer in finetuning_args.lora_layers.split(",")]
+            layer_patterns = [f"\.{layer}\." for layer in lora_layers]
+            filtered_modules = []
+            for name, _ in model.named_modules():
+                if any(target_module in name for target_module in target_modules):
+                    # Check if the module is in any of the specified layers
+                    if any(pattern in name for pattern in layer_patterns):
+                        filtered_modules.append(name)
+            target_modules = filtered_modules
+        elif finetuning_args.use_llama_pro:
             target_modules = find_expanded_modules(model, target_modules, finetuning_args.freeze_trainable_layers)
 
         target_modules = patch_target_modules(model, finetuning_args, target_modules)

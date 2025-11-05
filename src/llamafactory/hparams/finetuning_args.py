@@ -98,6 +98,17 @@ class LoraArguments:
     )
     use_rslora: bool = field(
         default=False,
+    )
+    lora_layers: Optional[str] = field(
+        default=None,
+        metadata={
+            "help": (
+                "Index(es) of layers to apply LoRA. "
+                "Use commas to separate multiple layers. "
+                "If not specified, all layers will be used."
+            )
+        },
+    )
         metadata={"help": "Whether or not to use the rank stabilization scaling factor for LoRA layer."},
     )
     use_dora: bool = field(
