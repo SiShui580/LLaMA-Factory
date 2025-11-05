@@ -180,6 +180,9 @@ def create_train_tab(engine: "Engine") -> dict[str, "Component"]:
             lora_target = gr.Textbox(scale=2)
             additional_target = gr.Textbox(scale=2)
 
+        with gr.Row():
+            lora_layers = gr.Textbox(placeholder="1,3,5", scale=2)
+
     input_elems.update(
         {
             lora_rank,
@@ -192,6 +195,7 @@ def create_train_tab(engine: "Engine") -> dict[str, "Component"]:
             use_pissa,
             lora_target,
             additional_target,
+            lora_layers,
         }
     )
     elem_dict.update(
