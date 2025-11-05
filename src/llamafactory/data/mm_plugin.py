@@ -383,7 +383,7 @@ class MMPluginMixin:
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )["videos"]
             if "videos" in inspect.signature(video_processor.preprocess).parameters:  # for qwen2_vl and video_llava
                 mm_inputs.update(video_processor(images=None, videos=videos, return_tensors="pt"))
@@ -597,7 +597,7 @@ class InternVLPlugin(BasePlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )["videos"]
 
         if len(images) != 0:
@@ -979,7 +979,7 @@ class MiniCPMVPlugin(BasePlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )["videos"]
             video_inputs = image_processor(videos, do_pad=True, max_slice_nums=2, return_tensors="pt")
             mm_inputs.update(video_inputs)
@@ -1499,7 +1499,7 @@ class Qwen2VLPlugin(BasePlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )
             mm_inputs.update(video_processor(videos=video_data["videos"], return_tensors="pt"))
             temporal_patch_size: int = getattr(image_processor, "temporal_patch_size", 2)
@@ -1584,7 +1584,7 @@ class Qwen3VLPlugin(Qwen2VLPlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )
             video_metadata = [
                 {"fps": getattr(processor, "video_fps", 24.0), "duration": duration, "total_num_frames": len(video)}
@@ -1702,7 +1702,7 @@ class GLM4VPlugin(Qwen2VLPlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )
             # prepare video metadata
             video_metadata = [
@@ -1837,7 +1837,7 @@ class Qwen2OmniPlugin(Qwen2VLPlugin):
                 image_max_pixels=getattr(processor, "video_max_pixels", 256 * 256),
                 image_min_pixels=getattr(processor, "video_min_pixels", 16 * 16),
                 video_fps=getattr(processor, "video_fps", 2.0),
-                video_maxlen=getattr(processor, "video_maxlen", 128),
+                video_maxlen=getattr(processor, "video_maxlen", 512),
             )
             mm_inputs.update(video_processor(videos=video_dict["videos"], return_tensors="pt"))
             temporal_patch_size: int = getattr(image_processor, "temporal_patch_size", 2)
